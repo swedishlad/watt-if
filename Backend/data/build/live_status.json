@@ -1,7 +1,7 @@
 {
- "builtAt": "2026-12-21T22:14:27Z",
- "gridThrough": "2026-12-11",
- "homesThrough": "2026-09",
+ "builtAt": "2026-12-22T20:40:07Z",
+ "gridThrough": "2026-12-12",
+ "homesThrough": "2026-10",
  "forecastHorizon": [
   "2027-01",
   "2027-06"
@@ -18,19 +18,19 @@
    "id": "S19",
    "name": "EIA-930 hourly demand by ISO-NE subregion (published ~10 days late)",
    "from": "2024-01-01",
-   "to": "2026-12-11"
+   "to": "2026-12-12"
   },
   {
    "id": "S20",
    "name": "Open-Meteo daily mean temperature, bias-corrected to ISO-NE's zone points",
    "from": "2024-01-01",
-   "to": "2026-12-11"
+   "to": "2026-12-12"
   },
   {
    "id": "S15",
    "name": "EIA-861M monthly retail sales, Massachusetts (published ~2 months late)",
    "from": "2010-01",
-   "to": "2026-09"
+   "to": "2026-10"
   }
  ],
  "gates": [
