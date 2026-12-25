@@ -1,6 +1,6 @@
 {
- "builtAt": "2026-12-24T20:09:29Z",
- "gridThrough": "2026-12-14",
+ "builtAt": "2026-12-25T19:57:23Z",
+ "gridThrough": "2026-12-15",
  "homesThrough": "2026-10",
  "forecastHorizon": [
   "2027-01",
@@ -18,13 +18,13 @@
    "id": "S19",
    "name": "EIA-930 hourly demand by ISO-NE subregion (published ~10 days late)",
    "from": "2024-01-01",
-   "to": "2026-12-14"
+   "to": "2026-12-15"
   },
   {
    "id": "S20",
    "name": "Open-Meteo daily mean temperature, bias-corrected to ISO-NE's zone points",
    "from": "2024-01-01",
-   "to": "2026-12-14"
+   "to": "2026-12-15"
   },
   {
    "id": "S15",
