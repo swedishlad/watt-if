@@ -3,7 +3,7 @@
 
 export const KNOWLEDGE = `# Watt If knowledge base
 
-Reference data for the Watt If assistant, generated from the backend artifacts the dashboard reads. Newest EIA month: Oct 2026; regimes and forecast as of 2026-12-30; basic-service rates published through Jan 2027.
+Reference data for the Watt If assistant, generated from the backend artifacts the dashboard reads. Newest EIA month: Oct 2026; regimes and forecast as of 2026-12-31; basic-service rates published through Jan 2027.
 
 ## The site
 
@@ -52,7 +52,7 @@ Interactive tools:
 - Basic service fixed rates, Aug 2026 – Jan 2027 (supply only): National Grid 17.185¢, Eversource East 17.323¢, Eversource West 15.934¢, Unitil 18.921¢.
 - Basic service monthly option for Jan 2027 (newest published month, winter peak): National Grid 20.086¢, Eversource East 25.510¢, Eversource West 23.742¢, Unitil 31.010¢.
 - Homes vs their usual range, Oct 2026: **Above range**, +1.9% vs the same month in the previous 5 years (usual range ±2.0%).
-- Grid zones on Dec 20, 2026 (the latest day EIA has published; refreshed daily): NEMA Within range (−4.0%), SEMA Within range (−1.6%), WCMA Within range (−2.8%), MA Within range (−3.0%).
+- Grid zones on Dec 21, 2026 (the latest day EIA has published; refreshed daily): NEMA Within range (−1.1%), SEMA Within range (−1.2%), WCMA Within range (−0.8%), MA Within range (−1.0%).
 - Grid forecast, Jan 2027 – Jun 2027 (median, 80% range): NEMA 11.5 TWh (11.1–11.9), SEMA 6.7 TWh (6.5–6.9), WCMA 7.7 TWh (7.4–8.0), MA 25.9 TWh (25.0–26.8).
 
 ## The savings calculator ("Did your supplier save you money?", Prices & savings tab)
@@ -178,7 +178,7 @@ Average price = revenue ÷ sales for the year (EIA's definition), never an avera
 - Definition: usual range = historical average +/- 1 standard deviation, same period of the previous 5 years. Above range = above the historical average range; Within = within the historical average range; Below = below the historical average range.
 - Method: 3-state Gaussian HMM (hand-rolled Baum-Welch) on z = (consumption - historical average) / historical sd, same period of the previous 5 years only; state means anchored at -1.5/0/+1.5 sd (below/within/above the range), tied spread and transitions learned; monthly walk-forward refit; forward-filtered. Leakage test (no look-ahead): pass.
 - How to read the outlook: today's state odds carried forward. A tested model of the gap is used only at horizons where it beat the long-run odds in a walk-forward test; otherwise the outlook is the long-run odds. It is not a weather forecast.
-- Zones NEMA/SEMA/WCMA/MA: daily load, all customer classes, 2020-01-01 to 2026-12-20 (ISO-NE to 2023, then EIA-930, which publishes ISO-NE zone data about 10 days late; refreshed daily).
+- Zones NEMA/SEMA/WCMA/MA: daily load, all customer classes, 2020-01-01 to 2026-12-21 (ISO-NE to 2023, then EIA-930, which publishes ISO-NE zone data about 10 days late; refreshed daily).
 - MA_RES: EIA-861M residential kWh per account (12-month mean of customers), monthly 2016-01 to 2026-10: the current light (EIA posts each month about two months later).
 - Each day/month is compared with the same period in the previous 5 years only, so history is never re-coloured by later data.
 - Weather is not removed: a heat wave or cold snap that pushes use above the range shows red.
@@ -186,26 +186,26 @@ Average price = revenue ÷ sales for the year (EIA's definition), never an avera
 
 ### NEMA: Northeast MA & Boston (daily, ISO-NE / EIA-930)
 
-- Latest day, Dec 20, 2026: **Within range**, −4.0% vs the 5-year average (usual range ±7.0%); below / within / above odds now 13% / 87% / 0%.
-- Outlook (below / within / above): 7 days 24% / 66% / 10%; 30 days 21% / 64% / 15% (long-run odds); 90 days 21% / 64% / 15% (long-run odds).
+- Latest day, Dec 21, 2026: **Within range**, −1.1% vs the 5-year average (usual range ±7.1%); below / within / above odds now 3% / 97% / 0%.
+- Outlook (below / within / above): 7 days 19% / 68% / 13%; 30 days 21% / 64% / 15% (long-run odds); 90 days 21% / 64% / 15% (long-run odds).
 - Long-run behaviour: Below range 25% of days, lasting about 3.8 days; Within range 60% of days, lasting about 5.8 days; Above range 15% of days, lasting about 4.2 days.
 
 ### SEMA: Southeast MA (daily, ISO-NE / EIA-930)
 
-- Latest day, Dec 20, 2026: **Within range**, −1.6% vs the 5-year average (usual range ±7.5%); below / within / above odds now 2% / 98% / 0%.
-- Outlook (below / within / above): 7 days 19% / 66% / 14%; 30 days 18% / 65% / 16% (long-run odds); 90 days 18% / 65% / 16% (long-run odds).
+- Latest day, Dec 21, 2026: **Within range**, −1.2% vs the 5-year average (usual range ±7.6%); below / within / above odds now 2% / 98% / 0%.
+- Outlook (below / within / above): 7 days 19% / 67% / 15%; 30 days 18% / 65% / 16% (long-run odds); 90 days 18% / 65% / 16% (long-run odds).
 - Long-run behaviour: Below range 22% of days, lasting about 3.5 days; Within range 61% of days, lasting about 5.5 days; Above range 17% of days, lasting about 4.0 days.
 
 ### WCMA: West & Central MA (daily, ISO-NE / EIA-930)
 
-- Latest day, Dec 20, 2026: **Within range**, −2.8% vs the 5-year average (usual range ±6.8%); below / within / above odds now 6% / 94% / 0%.
-- Outlook (below / within / above): 7 days 23% / 67% / 10%; 30 days 21% / 65% / 13% (long-run odds); 90 days 21% / 65% / 13% (long-run odds).
+- Latest day, Dec 21, 2026: **Within range**, −0.8% vs the 5-year average (usual range ±6.9%); below / within / above odds now 2% / 98% / 0%.
+- Outlook (below / within / above): 7 days 20% / 69% / 12%; 30 days 21% / 65% / 13% (long-run odds); 90 days 21% / 65% / 13% (long-run odds).
 - Long-run behaviour: Below range 25% of days, lasting about 3.1 days; Within range 61% of days, lasting about 4.8 days; Above range 13% of days, lasting about 3.7 days.
 
 ### MA grid (three zones added, daily, ISO-NE / EIA-930)
 
-- Latest day, Dec 20, 2026: **Within range**, −3.0% vs the 5-year average (usual range ±7.0%); below / within / above odds now 6% / 93% / 0%.
-- Outlook (below / within / above): 7 days 22% / 67% / 11%; 30 days 20% / 65% / 15% (long-run odds); 90 days 20% / 65% / 15% (long-run odds).
+- Latest day, Dec 21, 2026: **Within range**, −1.0% vs the 5-year average (usual range ±7.1%); below / within / above odds now 2% / 98% / 0%.
+- Outlook (below / within / above): 7 days 19% / 68% / 13%; 30 days 20% / 65% / 15% (long-run odds); 90 days 20% / 65% / 15% (long-run odds).
 - Long-run behaviour: Below range 24% of days, lasting about 3.3 days; Within range 61% of days, lasting about 5.3 days; Above range 15% of days, lasting about 4.0 days.
 
 ### Homes (statewide residential use per account, monthly, EIA)
@@ -303,13 +303,13 @@ Average price = revenue ÷ sales for the year (EIA's definition), never an avera
 | Sep 2026 | 13% / 80% / 7% | 7% / 87% / 7% | 33% / 63% / 3% | 17% / 77% / 7% |
 | Oct 2026 | 10% / 81% / 10% | 3% / 84% / 13% | 19% / 74% / 6% | 13% / 77% / 10% |
 | Nov 2026 | 20% / 73% / 7% | 30% / 63% / 7% | 27% / 70% / 3% | 23% / 73% / 3% |
-| Dec 2026 | 35% / 65% / 0% | 10% / 90% / 0% | 40% / 60% / 0% | 35% / 65% / 0% |
+| Dec 2026 | 33% / 67% / 0% | 10% / 90% / 0% | 38% / 62% / 0% | 33% / 67% / 0% |
 
 ## Six-month grid load forecast, Jan 2027 – Jun 2027 (Regime tab)
 
-- What it is: 10,000 simulated paths (weather bootstrap (the same months of 2018..2026, +/-7 days) x rolling 2-year weather model fit to 2026-12-20 x 3-state HMM regime-switching residual (tied sd)), on daily load observed through Dec 20, 2026 (ISO-NE 2017–2023, then EIA-930; refreshed daily). Each path carries the recent load level and its uncertainty. All customer classes (homes and businesses), not a household bill. There is no separate forecast for the homes series.
+- What it is: 10,000 simulated paths (weather bootstrap (the same months of 2018..2026, +/-7 days) x rolling 2-year weather model fit to 2026-12-21 x 3-state HMM regime-switching residual (tied sd)), on daily load observed through Dec 21, 2026 (ISO-NE 2017–2023, then EIA-930; refreshed daily). Each path carries the recent load level and its uncertainty. All customer classes (homes and businesses), not a household bill. There is no separate forecast for the homes series.
 - Tested before shown: refit before each of the last 7 winters (2019-20 .. 2025-26) and run on months it had not seen (126 zone-months). The 80% range held the actual 79% of the time (90% range: 87%), the median's error was 3% smaller than a "same month last year" guess, and six-month totals missed by 2.2% on average. It is a simulation, never a promise.
-- Regional load of all customer classes, observed daily through 2026-12-20 (ISO-NE 2017-2023, then EIA-930). The horizon is the 6 full months after the last observed day and moves forward as data arrives.
+- Regional load of all customer classes, observed daily through 2026-12-21 (ISO-NE 2017-2023, then EIA-930). The horizon is the 6 full months after the last observed day and moves forward as data arrives.
 - sameMonthsLastObservedGWh = the load actually observed in the same months a year earlier (2026-01 .. 2026-06).
 - Calibration fit only on data <= 2021-10-31, weather from seasons 2017-2021.
 - MA = the three zones summed per path; zone residuals are simulated independently (MA spread may be too narrow).
@@ -317,20 +317,20 @@ Average price = revenue ÷ sales for the year (EIA's definition), never an avera
 
 ### NEMA: Northeast MA & Boston
 
-Six-month total: median 11,465 GWh, 80% range 11,091–11,867 GWh, 90% range 10,991–11,984 GWh.
+Six-month total: median 11,464 GWh, 80% range 11,090–11,865 GWh, 90% range 10,990–11,983 GWh.
 
 | Month | P10 GWh | Median GWh | P90 GWh | Same month a year earlier (observed) |
 |---|---|---|---|---|
-| Jan 2027 | 2,072 | 2,193 | 2,313 | 2,295 |
-| Feb 2027 | 1,849 | 1,943 | 2,060 | 2,063 |
-| Mar 2027 | 1,850 | 1,927 | 2,005 | 1,951 |
+| Jan 2027 | 2,072 | 2,192 | 2,313 | 2,295 |
+| Feb 2027 | 1,848 | 1,943 | 2,060 | 2,063 |
+| Mar 2027 | 1,850 | 1,926 | 2,005 | 1,951 |
 | Apr 2027 | 1,641 | 1,704 | 1,768 | 1,704 |
 | May 2027 | 1,667 | 1,736 | 1,810 | 1,764 |
 | Jun 2027 | 1,814 | 1,952 | 2,134 | 2,075 |
 
 ### SEMA: Southeast MA
 
-Six-month total: median 6,717 GWh, 80% range 6,500–6,935 GWh, 90% range 6,434–7,001 GWh.
+Six-month total: median 6,717 GWh, 80% range 6,499–6,935 GWh, 90% range 6,434–7,001 GWh.
 
 | Month | P10 GWh | Median GWh | P90 GWh | Same month a year earlier (observed) |
 |---|---|---|---|---|
@@ -343,29 +343,29 @@ Six-month total: median 6,717 GWh, 80% range 6,500–6,935 GWh, 90% range 6,434�
 
 ### WCMA: West & Central MA
 
-Six-month total: median 7,687 GWh, 80% range 7,373–8,005 GWh, 90% range 7,285–8,098 GWh.
+Six-month total: median 7,686 GWh, 80% range 7,372–8,005 GWh, 90% range 7,285–8,098 GWh.
 
 | Month | P10 GWh | Median GWh | P90 GWh | Same month a year earlier (observed) |
 |---|---|---|---|---|
-| Jan 2027 | 1,396 | 1,490 | 1,586 | 1,583 |
+| Jan 2027 | 1,397 | 1,490 | 1,586 | 1,583 |
 | Feb 2027 | 1,253 | 1,328 | 1,415 | 1,420 |
 | Mar 2027 | 1,234 | 1,297 | 1,366 | 1,329 |
-| Apr 2027 | 1,073 | 1,126 | 1,182 | 1,129 |
+| Apr 2027 | 1,073 | 1,125 | 1,182 | 1,129 |
 | May 2027 | 1,093 | 1,149 | 1,208 | 1,155 |
 | Jun 2027 | 1,206 | 1,288 | 1,377 | 1,313 |
 
 ### Massachusetts (three zones added)
 
-Six-month total: median 25,873 GWh, 80% range 25,016–26,755 GWh, 90% range 24,785–27,011 GWh.
+Six-month total: median 25,871 GWh, 80% range 25,015–26,753 GWh, 90% range 24,783–27,008 GWh.
 
 | Month | P10 GWh | Median GWh | P90 GWh | Same month a year earlier (observed) |
 |---|---|---|---|---|
-| Jan 2027 | 4,715 | 4,978 | 5,239 | 5,237 |
+| Jan 2027 | 4,715 | 4,978 | 5,238 | 5,237 |
 | Feb 2027 | 4,196 | 4,396 | 4,644 | 4,689 |
-| Mar 2027 | 4,191 | 4,343 | 4,516 | 4,424 |
-| Apr 2027 | 3,678 | 3,805 | 3,936 | 3,807 |
-| May 2027 | 3,750 | 3,889 | 4,037 | 3,923 |
-| Jun 2027 | 4,122 | 4,440 | 4,777 | 4,619 |
+| Mar 2027 | 4,190 | 4,342 | 4,515 | 4,424 |
+| Apr 2027 | 3,677 | 3,805 | 3,936 | 3,807 |
+| May 2027 | 3,749 | 3,888 | 4,036 | 3,923 |
+| Jun 2027 | 4,122 | 4,440 | 4,776 | 4,619 |
 
 ## Climate section (Energy data tab; modeled household emissions)
 
@@ -431,13 +431,13 @@ Solar and battery timing, default home:
 - The map colours all 351 towns by each town's **modeled 6-month electricity forecast** (Jan 2027 – Jun 2027, median total MWh on a log scale; darker blue = more). The searchable table lists that forecast plus county, ISO-NE load zone and 2020/2024 population; click a town on the map or in the table to pin its forecast median and 80% range (p10–p90).
 - The forecast is **modeled, not metered** (modeled: population share of zone): each town gets its population share of its ISO-NE zone's Monte Carlo forecast, because no public town-level electricity data exists. All-customer load includes businesses, so commercial centres (downtown Boston) are understated and suburbs overstated. For a single household, use [A home like yours](#/usage).
 - Zone assignment is approximate (approximate by county; for example Brookline is counted in SEMA) and decides which zone's grid regime and forecast apply to a town. Which utility serves a town is not in the data.
-- This is a dated snapshot (as of 2026-12-30), not a live feed.
+- This is a dated snapshot (as of 2026-12-31), not a live feed.
 
 | Zone | Towns | 6-mo forecast | Population 2024 | Change since 2020 |
 |---|---|---|---|---|
-| NEMA (Northeast MA & Boston) | 92 | 23,908.9 GWh | 3,286,038 | +1.7% |
-| SEMA (Southeast MA) | 98 | 14,224.8 GWh | 2,139,738 | +2.3% |
-| WCMA (West & Central MA) | 161 | 15,844.8 GWh | 1,710,395 | +2.4% |
+| NEMA (Northeast MA & Boston) | 92 | 23,911.9 GWh | 3,286,038 | +1.7% |
+| SEMA (Southeast MA) | 98 | 14,226.5 GWh | 2,139,738 | +2.3% |
+| WCMA (West & Central MA) | 161 | 15,846.8 GWh | 1,710,395 | +2.4% |
 
 | Town | County | Zone | 6-mo forecast | Pop. 2024 | Change since 2020 |
 |---|---|---|---|---|---|
@@ -455,10 +455,10 @@ Solar and battery timing, default home:
 | Ashburnham | Worcester | WCMA | 29.3 GWh | 6,522 | +3.3% |
 | Ashby | Middlesex | NEMA | 11.4 GWh | 3,270 | +2.7% |
 | Ashfield | Franklin | WCMA | 7.6 GWh | 1,685 | −0.1% |
-| Ashland | Middlesex | NEMA | 67.7 GWh | 19,391 | +2.9% |
+| Ashland | Middlesex | NEMA | 67.6 GWh | 19,391 | +2.9% |
 | Athol | Worcester | WCMA | 54.4 GWh | 12,105 | +1.5% |
 | Attleboro | Bristol | SEMA | 147.8 GWh | 47,085 | +1.3% |
-| Auburn | Worcester | WCMA | 77.9 GWh | 17,323 | +2.7% |
+| Auburn | Worcester | WCMA | 77.8 GWh | 17,323 | +2.7% |
 | Avon | Norfolk | SEMA | 15.1 GWh | 4,801 | +0.6% |
 | Ayer | Middlesex | NEMA | 31.4 GWh | 9,010 | +6.2% |
 | Barnstable Town | Barnstable | SEMA | 156.4 GWh | 49,831 | +2.0% |
@@ -472,11 +472,11 @@ Solar and battery timing, default home:
 | Berlin | Worcester | WCMA | 15.6 GWh | 3,479 | +6.4% |
 | Bernardston | Franklin | WCMA | 9.5 GWh | 2,109 | +0.6% |
 | Beverly | Essex | NEMA | 150.8 GWh | 43,223 | +1.5% |
-| Billerica | Middlesex | NEMA | 150.0 GWh | 42,978 | +2.7% |
+| Billerica | Middlesex | NEMA | 149.9 GWh | 42,978 | +2.7% |
 | Blackstone | Worcester | WCMA | 42.1 GWh | 9,374 | +2.0% |
 | Blandford | Hampden | WCMA | 5.4 GWh | 1,209 | −0.2% |
 | Bolton | Worcester | WCMA | 26.1 GWh | 5,809 | +2.5% |
-| Boston | Suffolk | NEMA | 2,349.7 GWh | 673,458 | −0.3% |
+| Boston | Suffolk | NEMA | 2,349.4 GWh | 673,458 | −0.3% |
 | Bourne | Barnstable | SEMA | 64.4 GWh | 20,508 | +4.6% |
 | Boxborough | Middlesex | NEMA | 19.4 GWh | 5,565 | +1.3% |
 | Boxford | Essex | NEMA | 29.1 GWh | 8,334 | +1.8% |
@@ -492,7 +492,7 @@ Solar and battery timing, default home:
 | Burlington | Middlesex | NEMA | 94.1 GWh | 26,977 | +3.7% |
 | Cambridge | Middlesex | NEMA | 422.8 GWh | 121,186 | +2.5% |
 | Canton | Norfolk | SEMA | 79.0 GWh | 25,163 | +3.1% |
-| Carlisle | Middlesex | NEMA | 18.6 GWh | 5,317 | +1.6% |
+| Carlisle | Middlesex | NEMA | 18.5 GWh | 5,317 | +1.6% |
 | Carver | Plymouth | SEMA | 37.1 GWh | 11,817 | +1.6% |
 | Charlemont | Franklin | WCMA | 5.3 GWh | 1,179 | −0.6% |
 | Charlton | Worcester | WCMA | 61.1 GWh | 13,606 | +2.3% |
@@ -512,7 +512,7 @@ Solar and battery timing, default home:
 | Conway | Franklin | WCMA | 7.9 GWh | 1,754 | −0.6% |
 | Cummington | Hampshire | WCMA | 3.7 GWh | 819 | −1.0% |
 | Dalton | Berkshire | WCMA | 27.9 GWh | 6,198 | −2.0% |
-| Danvers | Essex | NEMA | 99.8 GWh | 28,590 | +1.9% |
+| Danvers | Essex | NEMA | 99.7 GWh | 28,590 | +1.9% |
 | Dartmouth | Bristol | SEMA | 107.2 GWh | 34,139 | +8.5% |
 | Dedham | Norfolk | SEMA | 80.0 GWh | 25,485 | +1.1% |
 | Deerfield | Franklin | WCMA | 23.3 GWh | 5,177 | +1.6% |
@@ -541,7 +541,7 @@ Solar and battery timing, default home:
 | Fitchburg | Worcester | WCMA | 189.4 GWh | 42,145 | +1.1% |
 | Florida | Berkshire | WCMA | 3.0 GWh | 673 | −2.5% |
 | Foxborough | Norfolk | SEMA | 59.0 GWh | 18,791 | +1.0% |
-| Framingham | Middlesex | NEMA | 256.0 GWh | 73,361 | +1.7% |
+| Framingham | Middlesex | NEMA | 255.9 GWh | 73,361 | +1.7% |
 | Franklin Town | Norfolk | SEMA | 105.9 GWh | 33,742 | +4.4% |
 | Freetown | Bristol | SEMA | 29.4 GWh | 9,380 | +1.9% |
 | Gardner | Worcester | WCMA | 96.1 GWh | 21,381 | +0.7% |
@@ -568,7 +568,7 @@ Solar and battery timing, default home:
 | Harvard | Worcester | WCMA | 31.5 GWh | 7,004 | +2.3% |
 | Harwich | Barnstable | SEMA | 42.8 GWh | 13,620 | +1.4% |
 | Hatfield | Hampshire | WCMA | 14.9 GWh | 3,321 | −0.5% |
-| Haverhill | Essex | NEMA | 238.3 GWh | 68,291 | +1.0% |
+| Haverhill | Essex | NEMA | 238.2 GWh | 68,291 | +1.0% |
 | Hawley | Franklin | WCMA | 1.6 GWh | 352 | 0.0% |
 | Heath | Franklin | WCMA | 3.2 GWh | 717 | −0.6% |
 | Hingham | Plymouth | SEMA | 76.6 GWh | 24,414 | +0.6% |
@@ -577,11 +577,11 @@ Solar and battery timing, default home:
 | Holden | Worcester | WCMA | 91.3 GWh | 20,326 | +2.1% |
 | Holland | Hampden | WCMA | 11.6 GWh | 2,581 | −0.6% |
 | Holliston | Middlesex | NEMA | 53.5 GWh | 15,347 | +2.4% |
-| Holyoke | Hampden | WCMA | 170.1 GWh | 37,838 | −0.8% |
+| Holyoke | Hampden | WCMA | 170.0 GWh | 37,838 | −0.8% |
 | Hopedale | Worcester | WCMA | 27.2 GWh | 6,063 | +0.9% |
 | Hopkinton | Middlesex | NEMA | 69.7 GWh | 19,971 | +6.4% |
 | Hubbardston | Worcester | WCMA | 19.9 GWh | 4,433 | +2.7% |
-| Hudson | Middlesex | NEMA | 71.1 GWh | 20,364 | +1.7% |
+| Hudson | Middlesex | NEMA | 71.0 GWh | 20,364 | +1.7% |
 | Hull | Plymouth | SEMA | 32.3 GWh | 10,278 | +2.1% |
 | Huntington | Hampshire | WCMA | 9.3 GWh | 2,071 | −1.1% |
 | Ipswich | Essex | NEMA | 49.2 GWh | 14,110 | +2.5% |
@@ -589,7 +589,7 @@ Solar and battery timing, default home:
 | Lakeville | Plymouth | SEMA | 38.5 GWh | 12,262 | +6.2% |
 | Lancaster | Worcester | WCMA | 40.4 GWh | 8,993 | +6.8% |
 | Lanesborough | Berkshire | WCMA | 13.5 GWh | 3,004 | −1.1% |
-| Lawrence | Essex | NEMA | 311.7 GWh | 89,332 | +0.5% |
+| Lawrence | Essex | NEMA | 311.6 GWh | 89,332 | +0.5% |
 | Lee | Berkshire | WCMA | 25.5 GWh | 5,682 | −1.6% |
 | Leicester | Worcester | WCMA | 50.4 GWh | 11,224 | +1.4% |
 | Lenox | Berkshire | WCMA | 22.8 GWh | 5,072 | −0.4% |
@@ -603,7 +603,7 @@ Solar and battery timing, default home:
 | Lowell | Middlesex | NEMA | 420.1 GWh | 120,418 | +4.0% |
 | Ludlow | Hampden | WCMA | 94.9 GWh | 21,118 | +1.7% |
 | Lunenburg | Worcester | WCMA | 54.0 GWh | 12,007 | +1.8% |
-| Lynn | Essex | NEMA | 361.1 GWh | 103,489 | +2.4% |
+| Lynn | Essex | NEMA | 361.0 GWh | 103,489 | +2.4% |
 | Lynnfield | Essex | NEMA | 46.2 GWh | 13,230 | +1.9% |
 | Malden | Middlesex | NEMA | 232.7 GWh | 66,693 | +0.9% |
 | Manchester-by-the-Sea | Essex | NEMA | 19.1 GWh | 5,467 | +1.5% |
@@ -611,17 +611,17 @@ Solar and battery timing, default home:
 | Marblehead | Essex | NEMA | 71.8 GWh | 20,576 | +0.9% |
 | Marion | Plymouth | SEMA | 16.8 GWh | 5,341 | +0.1% |
 | Marlborough | Middlesex | NEMA | 147.1 GWh | 42,169 | +1.2% |
-| Marshfield | Plymouth | SEMA | 81.8 GWh | 26,043 | +0.9% |
+| Marshfield | Plymouth | SEMA | 81.7 GWh | 26,043 | +0.9% |
 | Mashpee | Barnstable | SEMA | 48.6 GWh | 15,482 | +2.7% |
 | Mattapoisett | Plymouth | SEMA | 21.2 GWh | 6,763 | +3.9% |
-| Maynard | Middlesex | NEMA | 37.8 GWh | 10,820 | +0.8% |
+| Maynard | Middlesex | NEMA | 37.7 GWh | 10,820 | +0.8% |
 | Medfield | Norfolk | SEMA | 41.9 GWh | 13,334 | +4.1% |
 | Medford | Middlesex | NEMA | 209.0 GWh | 59,898 | +0.6% |
 | Medway | Norfolk | SEMA | 43.4 GWh | 13,836 | +5.7% |
-| Melrose | Middlesex | NEMA | 104.5 GWh | 29,938 | +0.7% |
+| Melrose | Middlesex | NEMA | 104.4 GWh | 29,938 | +0.7% |
 | Mendon | Worcester | WCMA | 28.9 GWh | 6,441 | +3.5% |
 | Merrimac | Essex | NEMA | 23.8 GWh | 6,810 | +1.4% |
-| Methuen Town | Essex | NEMA | 189.4 GWh | 54,272 | +2.5% |
+| Methuen Town | Essex | NEMA | 189.3 GWh | 54,272 | +2.5% |
 | Middleborough | Plymouth | SEMA | 78.0 GWh | 24,847 | +2.4% |
 | Middlefield | Hampshire | WCMA | 1.8 GWh | 397 | +2.1% |
 | Middleton | Essex | NEMA | 34.7 GWh | 9,959 | +3.6% |
@@ -637,7 +637,7 @@ Solar and battery timing, default home:
 | Montgomery | Hampden | WCMA | 3.8 GWh | 837 | +2.2% |
 | Mount Washington | Berkshire | WCMA | 706 MWh | 157 | −1.9% |
 | Nahant | Essex | NEMA | 11.6 GWh | 3,338 | +0.2% |
-| Nantucket | Nantucket | SEMA | 46.1 GWh | 14,670 | +3.0% |
+| Nantucket | Nantucket | SEMA | 46.0 GWh | 14,670 | +3.0% |
 | Natick | Middlesex | NEMA | 130.2 GWh | 37,316 | +1.1% |
 | Needham | Norfolk | SEMA | 103.4 GWh | 32,931 | +2.1% |
 | New Ashford | Berkshire | WCMA | 1.1 GWh | 249 | +0.4% |
@@ -647,7 +647,7 @@ Solar and battery timing, default home:
 | New Salem | Franklin | WCMA | 4.6 GWh | 1,023 | +4.2% |
 | Newbury | Essex | NEMA | 24.0 GWh | 6,880 | +2.4% |
 | Newburyport | Essex | NEMA | 66.9 GWh | 19,163 | +4.7% |
-| Newton | Middlesex | NEMA | 316.5 GWh | 90,700 | +2.1% |
+| Newton | Middlesex | NEMA | 316.4 GWh | 90,700 | +2.1% |
 | Norfolk | Norfolk | SEMA | 37.5 GWh | 11,962 | +3.5% |
 | North Adams | Berkshire | WCMA | 56.1 GWh | 12,492 | −2.1% |
 | North Andover | Essex | NEMA | 112.1 GWh | 32,135 | +3.7% |
@@ -669,7 +669,7 @@ Solar and battery timing, default home:
 | Oxford | Worcester | WCMA | 60.7 GWh | 13,503 | +1.3% |
 | Palmer Town | Hampden | WCMA | 55.7 GWh | 12,388 | −0.2% |
 | Paxton | Worcester | WCMA | 22.7 GWh | 5,043 | +1.9% |
-| Peabody | Essex | NEMA | 193.4 GWh | 55,418 | +1.9% |
+| Peabody | Essex | NEMA | 193.3 GWh | 55,418 | +1.9% |
 | Pelham | Hampshire | WCMA | 6.0 GWh | 1,343 | +4.8% |
 | Pembroke | Plymouth | SEMA | 57.8 GWh | 18,428 | +0.5% |
 | Pepperell | Middlesex | NEMA | 41.4 GWh | 11,877 | +2.6% |
@@ -686,7 +686,7 @@ Solar and battery timing, default home:
 | Quincy | Norfolk | SEMA | 324.7 GWh | 103,434 | +1.9% |
 | Randolph Town | Norfolk | SEMA | 110.2 GWh | 35,114 | +0.4% |
 | Raynham | Bristol | SEMA | 49.8 GWh | 15,861 | +4.4% |
-| Reading | Middlesex | NEMA | 90.9 GWh | 26,041 | +2.0% |
+| Reading | Middlesex | NEMA | 90.8 GWh | 26,041 | +2.0% |
 | Rehoboth | Bristol | SEMA | 42.5 GWh | 13,537 | +8.1% |
 | Revere | Suffolk | NEMA | 211.8 GWh | 60,702 | −2.0% |
 | Richmond | Berkshire | WCMA | 6.3 GWh | 1,405 | −0.4% |
@@ -698,7 +698,7 @@ Solar and battery timing, default home:
 | Royalston | Worcester | WCMA | 5.8 GWh | 1,291 | +3.0% |
 | Russell | Hampden | WCMA | 7.4 GWh | 1,640 | +0.1% |
 | Rutland | Worcester | WCMA | 43.3 GWh | 9,637 | +6.1% |
-| Salem | Essex | NEMA | 159.4 GWh | 45,677 | +4.6% |
+| Salem | Essex | NEMA | 159.3 GWh | 45,677 | +4.6% |
 | Salisbury | Essex | NEMA | 32.8 GWh | 9,415 | +2.2% |
 | Sandisfield | Berkshire | WCMA | 4.4 GWh | 984 | −0.2% |
 | Sandwich | Barnstable | SEMA | 64.4 GWh | 20,507 | +1.2% |
@@ -724,7 +724,7 @@ Solar and battery timing, default home:
 | Springfield | Hampden | WCMA | 696.1 GWh | 154,888 | −0.2% |
 | Sterling | Worcester | WCMA | 37.3 GWh | 8,310 | +4.2% |
 | Stockbridge | Berkshire | WCMA | 8.9 GWh | 1,986 | −0.7% |
-| Stoneham | Middlesex | NEMA | 85.7 GWh | 24,550 | +5.9% |
+| Stoneham | Middlesex | NEMA | 85.6 GWh | 24,550 | +5.9% |
 | Stoughton | Norfolk | SEMA | 92.5 GWh | 29,457 | +0.7% |
 | Stow | Middlesex | NEMA | 25.6 GWh | 7,335 | +2.5% |
 | Sturbridge | Worcester | WCMA | 45.4 GWh | 10,097 | +2.4% |
@@ -732,7 +732,7 @@ Solar and battery timing, default home:
 | Sunderland | Franklin | WCMA | 16.3 GWh | 3,628 | −0.7% |
 | Sutton | Worcester | WCMA | 43.1 GWh | 9,599 | +2.6% |
 | Swampscott | Essex | NEMA | 54.6 GWh | 15,658 | +3.8% |
-| Swansea | Bristol | SEMA | 55.1 GWh | 17,537 | +2.1% |
+| Swansea | Bristol | SEMA | 55.0 GWh | 17,537 | +2.1% |
 | Taunton | Bristol | SEMA | 194.4 GWh | 61,936 | +4.3% |
 | Templeton | Worcester | WCMA | 37.7 GWh | 8,387 | +3.0% |
 | Tewksbury | Middlesex | NEMA | 110.9 GWh | 31,796 | +2.1% |
@@ -750,11 +750,11 @@ Solar and battery timing, default home:
 | Walpole | Norfolk | SEMA | 82.8 GWh | 26,391 | −0.5% |
 | Waltham | Middlesex | NEMA | 229.7 GWh | 65,849 | +2.5% |
 | Ware | Hampshire | WCMA | 45.6 GWh | 10,142 | +1.0% |
-| Wareham | Plymouth | SEMA | 73.9 GWh | 23,526 | +1.1% |
+| Wareham | Plymouth | SEMA | 73.8 GWh | 23,526 | +1.1% |
 | Warren | Worcester | WCMA | 22.9 GWh | 5,086 | +2.4% |
 | Warwick | Franklin | WCMA | 3.5 GWh | 774 | −1.0% |
 | Washington | Berkshire | WCMA | 2.2 GWh | 497 | +1.0% |
-| Watertown Town | Middlesex | NEMA | 125.6 GWh | 35,985 | +1.7% |
+| Watertown Town | Middlesex | NEMA | 125.5 GWh | 35,985 | +1.7% |
 | Wayland | Middlesex | NEMA | 49.0 GWh | 14,054 | +0.9% |
 | Webster | Worcester | WCMA | 80.1 GWh | 17,817 | +0.4% |
 | Wellesley | Norfolk | SEMA | 98.1 GWh | 31,242 | +8.6% |
@@ -788,7 +788,7 @@ Solar and battery timing, default home:
 | Windsor | Berkshire | WCMA | 3.7 GWh | 817 | −1.0% |
 | Winthrop Town | Suffolk | NEMA | 65.4 GWh | 18,739 | −2.7% |
 | Woburn | Middlesex | NEMA | 153.1 GWh | 43,895 | +7.5% |
-| Worcester | Worcester | WCMA | 949.6 GWh | 211,286 | +4.4% |
+| Worcester | Worcester | WCMA | 949.5 GWh | 211,286 | +4.4% |
 | Worthington | Hampshire | WCMA | 5.3 GWh | 1,181 | −0.9% |
 | Wrentham | Norfolk | SEMA | 39.3 GWh | 12,516 | +2.9% |
 | Yarmouth | Barnstable | SEMA | 79.1 GWh | 25,208 | +0.9% |
@@ -799,7 +799,7 @@ Sources:
 - U.S. EIA Form EIA-861M: Massachusetts residential revenue, sales, accounts, average price and kWh per account, Jan 2010 – Oct 2026 (2026 preliminary).
 - Mass.gov DPU "Basic Service Rates" (retrieved 2 Jul 2026): monthly and fixed-option residential rates by utility, 2005 – Jan 2027.
 - U.S. EIA Residential Energy Consumption Survey 2020: 552 Massachusetts homes with yearly kWh, size, heating fuel, home type, household size and survey weight.
-- ISO New England (2017 – 2023), then U.S. EIA-930 (2024 – Dec 20, 2026, published ~10 days late) with Open-Meteo temperature: daily load for NEMA, SEMA and WCMA, refreshed daily.
+- ISO New England (2017 – 2023), then U.S. EIA-930 (2024 – Dec 21, 2026, published ~10 days late) with Open-Meteo temperature: daily load for NEMA, SEMA and WCMA, refreshed daily.
 - U.S. Census Bureau: population of the 351 towns, 2020 and 2024. MassGIS (via the Leventhal Map & Education Center) town boundaries.
 
 Limits worth knowing:
